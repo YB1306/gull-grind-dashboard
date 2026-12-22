@@ -130,8 +130,8 @@ def outlook(daily, calendar, names, picked):
     f = fc.predict(fitted, daily, calendar, temp, amount)
     base = fc.predict(fitted, daily, calendar)
     ids = [i for i in names if names[i] in picked]
-    step = st.radio("Show totals by", ["Week", "Month"], index=1, horizontal=True)
-    rule = {"Week": "W-SUN", "Month": "MS"}[step]
+    step = st.radio("Show totals by", ["Day", "Week", "Month"], index=2, horizontal=True)
+    rule = {"Day": "D", "Week": "W-SUN", "Month": "MS"}[step]
 
     def total(x, col):
         return x[x.store_id.isin(ids)].set_index("date")[col].resample(rule).sum()
@@ -144,6 +144,12 @@ def outlook(daily, calendar, names, picked):
     st.subheader("2025 actual and 2026 forecast")
     st.line_chart(both, x_label="Date", y_label="Sales ($)")
     st.caption("2025 is on the left and 2026 on the right; closed days count as zero.")
+    split = f[f.store_id.isin(ids)].pivot_table("forecast_total_sales", "date", "store_id", "sum")
+    split = split.resample(rule).sum().rename(columns=names)
+    st.subheader("2026 forecast for each store")
+    st.line_chart(split, x_label="Date", y_label="Sales ($)")
+    st.caption("Each line is one store's forecast; the table below gives the same numbers in dollars.")
+    st.dataframe(split.rename(index=lambda t: t.strftime("%Y-%m-%d")).round(0))
     st.dataframe(both.rename(index=lambda t: t.strftime("%Y-%m-%d")).round(0))
     by_store = f[f.store_id.isin(ids)].groupby("store_id").forecast_total_sales.sum()
     st.dataframe(by_store.rename(index=names).rename("2026 forecast ($)").round(0))
