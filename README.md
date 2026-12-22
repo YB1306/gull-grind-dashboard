@@ -27,4 +27,4 @@ Each store has its own regression of log daily sales on weekday, month, holiday,
 Closed days are excluded from averages and forecast as zero. Missing values are never treated as zero: charts skip them, and the model drops days missing sales or weather. The About the data page lists them.
 
 ## AI-use statement
-I used Claude to write the code, choose and test the forecasting method and draft this README. 
+I used Claude and ChatGPT to write the code, choose and test the forecasting method and also helped in draft this README. 
