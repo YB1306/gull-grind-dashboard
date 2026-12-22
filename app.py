@@ -21,7 +21,7 @@ def models():
 
 
 def bars(data, x, y, title, unit, note, color=None):
-    enc = {"x": alt.X(f"{x}:N", sort=None, title=x), "y": alt.Y(f"{y}:Q", title=unit)}
+    enc = {"x": alt.X(f"{x}:N", sort=None, title=x, axis=alt.Axis(labelAngle=-30, labelLimit=250)), "y": alt.Y(f"{y}:Q", title=unit)}
     if color:
         enc.update(color=f"{color}:N", xOffset=f"{color}:N")
     st.subheader(title)
